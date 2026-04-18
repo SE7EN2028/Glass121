@@ -8,44 +8,40 @@ export interface Vendor {
   priceMultiplier: number;
   specialties: string[];
   certifications: string[];
-  logo: string;
 }
 
 export const vendors: Vendor[] = [
   {
     id: 'v-001',
-    name: 'Gujarat Glass Works',
-    location: 'Vadodara, Gujarat',
+    name: 'Pilkington Glass Works',
+    location: 'Manchester, United Kingdom',
     rating: 4.7,
     deliveryDays: 5,
     minOrderQty: 50,
     priceMultiplier: 0.95,
     specialties: ['Float Glass', 'Tempered Glass', 'Large Format Panels'],
-    certifications: ['ISO 9001:2015', 'IS 2553', 'BIS Certified'],
-    logo: '/vendors/ggw.png',
+    certifications: ['ISO 9001:2015', 'EN 12150', 'CE Marked'],
   },
   {
     id: 'v-002',
-    name: 'Deccan Glassworth',
-    location: 'Hyderabad, Telangana',
+    name: 'Guardian Glass Europe',
+    location: 'Luxembourg City, Luxembourg',
     rating: 4.5,
     deliveryDays: 3,
     minOrderQty: 25,
     priceMultiplier: 1.05,
     specialties: ['Laminated Glass', 'Low-E Glass', 'DGU Units'],
-    certifications: ['ISO 9001:2015', 'EN 12150', 'IGCC Certified'],
-    logo: '/vendors/dg.png',
+    certifications: ['ISO 9001:2015', 'EN 14449', 'IGCC Certified'],
   },
   {
     id: 'v-003',
-    name: 'Rajasthan Float Glass Ltd.',
-    location: 'Jaipur, Rajasthan',
+    name: 'AGC Glass North America',
+    location: 'Alpharetta, Georgia, USA',
     rating: 4.3,
     deliveryDays: 7,
     minOrderQty: 100,
     priceMultiplier: 0.90,
-    specialties: ['Tinted Glass', 'Frosted Glass', 'Mirrors'],
-    certifications: ['ISO 14001', 'IS 2553', 'Green Building Compliant'],
-    logo: '/vendors/rfg.png',
+    specialties: ['Tinted Glass', 'Frosted Glass', 'Specialty Coatings'],
+    certifications: ['ISO 14001', 'LEED Compliant', 'ANSI Z97.1'],
   },
 ];

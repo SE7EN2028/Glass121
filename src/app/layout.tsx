@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'Glass121 — B2B Glass Industry Platform',
   description:
-    "India's AI-powered B2B platform for the glass industry. Discover, compare, and source glass products — Float, Tempered, Laminated, Low-E, Tinted, Frosted — with smart recommendations and instant quotes.",
+    'The global AI-powered B2B platform for the glass industry. Discover, compare, and source glass products — Float, Tempered, Laminated, Low-E, Tinted, Frosted — with smart recommendations and instant quotes.',
   keywords: [
     'glass',
     'B2B',
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     'laminated glass',
     'low-E glass',
     'glass marketplace',
-    'India',
     'glass supplier',
     'glass quote',
+    'commercial glazing',
   ],
 };
 

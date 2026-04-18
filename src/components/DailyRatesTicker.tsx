@@ -7,16 +7,44 @@ export default function DailyRatesTicker() {
     <div
       style={{
         overflow: 'hidden',
-        background: 'rgba(15, 23, 42, 0.6)',
-        borderTop: '1px solid rgba(14, 165, 233, 0.08)',
-        borderBottom: '1px solid rgba(14, 165, 233, 0.08)',
-        padding: '12px 0',
+        background: 'rgba(15, 23, 42, 0.5)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: '1px solid rgba(14, 165, 233, 0.05)',
+        borderBottom: '1px solid rgba(14, 165, 233, 0.05)',
+        padding: '14px 0',
+        position: 'relative',
       }}
     >
       <div
         style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 80,
+          background: 'linear-gradient(90deg, var(--bg-primary), transparent)',
+          zIndex: 2,
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          right: 0,
+          top: 0,
+          bottom: 0,
+          width: 80,
+          background: 'linear-gradient(270deg, var(--bg-primary), transparent)',
+          zIndex: 2,
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div
+        style={{
           display: 'flex',
-          gap: 32,
+          gap: 36,
           animation: 'ticker-scroll 60s linear infinite',
           width: 'max-content',
         }}
@@ -27,33 +55,39 @@ export default function DailyRatesTicker() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 12,
+              gap: 10,
               whiteSpace: 'nowrap',
-              padding: '4px 0',
+              padding: '2px 0',
             }}
           >
-            <span style={{ fontWeight: 600, color: '#e2e8f0', fontSize: '0.85rem' }}>
+            <span style={{ fontWeight: 600, color: '#cbd5e1', fontSize: '0.83rem', letterSpacing: '-0.01em' }}>
               {rate.glassType} {rate.thickness}mm
             </span>
-            <span style={{ fontWeight: 700, color: '#38bdf8', fontSize: '0.9rem' }}>
-              ₹{rate.rate}
+            <span style={{ fontWeight: 700, color: '#38bdf8', fontSize: '0.88rem', letterSpacing: '-0.02em' }}>
+              ${rate.rate.toFixed(2)}
             </span>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{rate.unit}</span>
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 2,
-                fontSize: '0.8rem',
+                gap: 3,
+                fontSize: '0.76rem',
                 fontWeight: 600,
-                color: rate.change > 0 ? '#34d399' : rate.change < 0 ? '#f87171' : '#64748b',
+                padding: '2px 8px',
+                borderRadius: 6,
+                background: rate.change > 0
+                  ? 'rgba(16, 185, 129, 0.08)'
+                  : rate.change < 0
+                    ? 'rgba(248, 113, 113, 0.08)'
+                    : 'transparent',
+                color: rate.change > 0 ? '#34d399' : rate.change < 0 ? '#f87171' : '#475569',
               }}
             >
-              {rate.change > 0 ? '▲' : rate.change < 0 ? '▼' : '—'}
+              {rate.change > 0 ? '↑' : rate.change < 0 ? '↓' : '—'}
               {rate.change > 0 ? '+' : ''}{rate.change}%
             </span>
 
-            <span style={{ color: '#334155', fontSize: '0.6rem' }}>●</span>
+            <span style={{ color: 'rgba(51, 65, 85, 0.4)', fontSize: '0.4rem' }}>●</span>
           </div>
         ))}
       </div>

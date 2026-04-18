@@ -23,10 +23,10 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        background: 'rgba(2, 6, 23, 0.85)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(14, 165, 233, 0.1)',
+        background: 'rgba(3, 7, 18, 0.75)',
+        backdropFilter: 'blur(24px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+        borderBottom: '1px solid rgba(14, 165, 233, 0.06)',
       }}
     >
       <div
@@ -40,27 +40,28 @@ export default function Navbar() {
           height: 72,
         }}
       >
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 12,
-              background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+              width: 38,
+              height: 38,
+              borderRadius: 11,
+              background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.2rem',
+              fontSize: '0.95rem',
+              boxShadow: '0 0 16px rgba(14, 165, 233, 0.2)',
             }}
           >
-            📊
+            ◆
           </div>
           <span
             className="gradient-text-brand"
             style={{
-              fontSize: '1.3rem',
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
+              fontSize: '1.25rem',
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
             }}
           >
             Glass121
@@ -78,20 +79,42 @@ export default function Navbar() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
-                  padding: '8px 16px',
+                  padding: '8px 18px',
                   borderRadius: 10,
-                  fontSize: '0.9rem',
-                  fontWeight: 500,
+                  fontSize: '0.88rem',
+                  fontWeight: isActive ? 600 : 500,
                   color: isActive ? '#38bdf8' : '#94a3b8',
-                  background: isActive ? 'rgba(14, 165, 233, 0.1)' : 'transparent',
+                  background: isActive ? 'rgba(14, 165, 233, 0.08)' : 'transparent',
                   transition: 'all 0.2s ease',
+                  letterSpacing: '-0.01em',
+                  position: 'relative',
                 }}
               >
                 {link.label}
+                {isActive && (
+                  <span style={{
+                    position: 'absolute',
+                    bottom: -1,
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: 18,
+                    height: 2,
+                    borderRadius: 1,
+                    background: 'linear-gradient(90deg, #38bdf8, #6366f1)',
+                  }} />
+                )}
               </Link>
             );
           })}
         </div>
+
+        <Link
+          href="/quote"
+          className="desktop-nav btn-primary"
+          style={{ padding: '10px 22px', fontSize: '0.85rem', borderRadius: 10 }}
+        >
+          Get Quote →
+        </Link>
 
         <button
           className="mobile-nav-toggle"
@@ -113,9 +136,11 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           style={{
-            background: 'rgba(2, 6, 23, 0.95)',
-            borderTop: '1px solid rgba(14, 165, 233, 0.1)',
-            padding: '12px 24px 20px',
+            background: 'rgba(3, 7, 18, 0.98)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            borderTop: '1px solid rgba(14, 165, 233, 0.06)',
+            padding: '16px 24px 24px',
           }}
         >
           {navLinks.map((link) => {
@@ -126,20 +151,30 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 style={{
-                  display: 'block',
-                  padding: '12px 16px',
-                  borderRadius: 10,
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '14px 18px',
+                  borderRadius: 12,
                   fontSize: '1rem',
-                  fontWeight: 500,
+                  fontWeight: isActive ? 600 : 500,
                   color: isActive ? '#38bdf8' : '#cbd5e1',
-                  background: isActive ? 'rgba(14, 165, 233, 0.1)' : 'transparent',
+                  background: isActive ? 'rgba(14, 165, 233, 0.08)' : 'transparent',
                   marginBottom: 4,
+                  transition: 'all 0.2s ease',
                 }}
               >
                 {link.label}
               </Link>
             );
           })}
+          <Link
+            href="/quote"
+            className="btn-primary"
+            onClick={() => setMobileOpen(false)}
+            style={{ width: '100%', marginTop: 12, padding: '14px 24px' }}
+          >
+            Get Quote →
+          </Link>
         </div>
       )}
 

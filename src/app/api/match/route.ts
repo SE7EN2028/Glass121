@@ -14,12 +14,12 @@ function ruleBasedMatch(query: string) {
     glassType = 'Tempered';
     thickness = '8mm';
     process = 'Tempered';
-    reasoning = 'Tempered glass is mandatory for shower enclosures per IS 2553 safety standards. 8mm thickness provides adequate strength for frameless configurations.';
+    reasoning = 'Tempered glass is mandatory for shower enclosures per EN 12150 and ANSI Z97.1 safety standards. 8mm thickness provides adequate strength for frameless configurations.';
   } else if (q.includes('skylight') || q.includes('overhead') || q.includes('canopy') || q.includes('roof')) {
     glassType = 'Laminated';
     thickness = '10mm';
     process = 'Tempered+Laminated';
-    reasoning = 'Overhead glazing requires laminated glass (or tempered+laminated) per building safety codes. The laminated construction ensures the glass holds together if broken, preventing falling shards.';
+    reasoning = 'Overhead glazing requires laminated glass (or tempered+laminated) per international building safety codes. The laminated construction ensures the glass holds together if broken, preventing falling shards.';
   } else if (q.includes('facade') || q.includes('curtain wall') || q.includes('building') || q.includes('commercial') || q.includes('high-rise')) {
     glassType = 'Low-E';
     thickness = '8mm';
@@ -67,13 +67,7 @@ function ruleBasedMatch(query: string) {
     .slice(0, 3)
     .map((p) => ({ name: p.name, id: p.id, price: p.basePrice }));
 
-  return {
-    glassType,
-    thickness,
-    process,
-    reasoning,
-    matchedProducts,
-  };
+  return { glassType, thickness, process, reasoning, matchedProducts };
 }
 
 export async function POST(request: Request) {
@@ -90,7 +84,7 @@ export async function POST(request: Request) {
       try {
         const openai = new OpenAI({ apiKey });
 
-        const systemPrompt = `You are an expert glass industry consultant for the Indian B2B glass market.
+        const systemPrompt = `You are an expert glass industry consultant for the global B2B glass market.
 Given a user's requirement, recommend the most suitable glass product.
 
 Available glass types: Float, Tempered, Laminated, Tinted, Low-E, Frosted
@@ -118,16 +112,12 @@ Respond with ONLY valid JSON in this exact format:
         const content = completion.choices[0]?.message?.content;
         if (content) {
           const parsed = JSON.parse(content);
-
           const matchedProducts = glassProducts
             .filter((p) => p.type === parsed.glassType)
             .slice(0, 3)
             .map((p) => ({ name: p.name, id: p.id, price: p.basePrice }));
 
-          return NextResponse.json({
-            ...parsed,
-            matchedProducts,
-          });
+          return NextResponse.json({ ...parsed, matchedProducts });
         }
       } catch (aiError) {
         console.error('OpenAI API error, falling back to rule-based:', aiError);

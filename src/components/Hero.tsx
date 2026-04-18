@@ -17,35 +17,77 @@ export default function Hero() {
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse 80% 60% at 50% 20%, rgba(14, 165, 233, 0.08), transparent)',
+          background: 'radial-gradient(ellipse 80% 50% at 50% 20%, rgba(14, 165, 233, 0.12), transparent 70%)',
           pointerEvents: 'none',
         }}
       />
       <div
         style={{
           position: 'absolute',
-          top: '15%',
-          left: '10%',
+          top: '10%',
+          left: '5%',
+          width: 500,
+          height: 500,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(14, 165, 233, 0.06), transparent 70%)',
+          filter: 'blur(80px)',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '15%',
+          right: '10%',
           width: 400,
           height: 400,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(14, 165, 233, 0.05), transparent 70%)',
-          filter: 'blur(60px)',
+          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.06), transparent 70%)',
+          filter: 'blur(80px)',
           pointerEvents: 'none',
         }}
+      />
+
+      <div
+        style={{
+          position: 'absolute',
+          top: '25%',
+          right: '20%',
+          width: 6,
+          height: 6,
+          borderRadius: '50%',
+          background: 'rgba(56, 189, 248, 0.5)',
+          boxShadow: '0 0 12px rgba(56, 189, 248, 0.3)',
+        }}
+        className="animate-float"
       />
       <div
         style={{
           position: 'absolute',
-          bottom: '20%',
-          right: '15%',
-          width: 300,
-          height: 300,
+          bottom: '30%',
+          left: '15%',
+          width: 4,
+          height: 4,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.04), transparent 70%)',
-          filter: 'blur(60px)',
-          pointerEvents: 'none',
+          background: 'rgba(167, 139, 250, 0.4)',
+          boxShadow: '0 0 10px rgba(167, 139, 250, 0.3)',
+          animationDelay: '1.5s',
         }}
+        className="animate-float"
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: '60%',
+          right: '30%',
+          width: 3,
+          height: 3,
+          borderRadius: '50%',
+          background: 'rgba(251, 191, 36, 0.4)',
+          boxShadow: '0 0 8px rgba(251, 191, 36, 0.2)',
+          animationDelay: '2.5s',
+        }}
+        className="animate-float"
       />
 
       <div style={{ maxWidth: 900, textAlign: 'center', position: 'relative', zIndex: 1 }}>
@@ -54,28 +96,30 @@ export default function Hero() {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 8,
-            padding: '8px 20px',
+            gap: 10,
+            padding: '8px 22px',
             borderRadius: 30,
-            background: 'rgba(14, 165, 233, 0.08)',
-            border: '1px solid rgba(14, 165, 233, 0.15)',
-            marginBottom: 28,
-            fontSize: '0.85rem',
+            background: 'rgba(14, 165, 233, 0.06)',
+            border: '1px solid rgba(14, 165, 233, 0.12)',
+            marginBottom: 32,
+            fontSize: '0.82rem',
             color: '#38bdf8',
-            fontWeight: 500,
+            fontWeight: 600,
+            letterSpacing: '0.02em',
           }}
         >
-          ✨ AI-Powered B2B Glass Platform
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981', boxShadow: '0 0 8px rgba(16, 185, 129, 0.5)' }} />
+          AI-Powered B2B Glass Platform
         </div>
 
         <h1
           className="animate-fade-in-up"
           style={{
-            fontSize: 'clamp(2.2rem, 5.5vw, 4rem)',
+            fontSize: 'clamp(2.4rem, 5.5vw, 4.2rem)',
             fontWeight: 800,
-            lineHeight: 1.1,
-            marginBottom: 24,
-            letterSpacing: '-0.03em',
+            lineHeight: 1.08,
+            marginBottom: 28,
+            letterSpacing: '-0.04em',
             animationDelay: '0.1s',
           }}
         >
@@ -87,16 +131,16 @@ export default function Hero() {
         <p
           className="animate-fade-in-up"
           style={{
-            fontSize: 'clamp(1rem, 2vw, 1.2rem)',
+            fontSize: 'clamp(1rem, 2vw, 1.15rem)',
             color: '#94a3b8',
-            maxWidth: 600,
-            margin: '0 auto 40px',
-            lineHeight: 1.7,
+            maxWidth: 580,
+            margin: '0 auto 44px',
+            lineHeight: 1.8,
             animationDelay: '0.2s',
           }}
         >
-          India&apos;s first AI-powered B2B platform for the glass industry. Browse 20+ glass types,
-          get instant smart recommendations, and generate accurate quotes in seconds.
+          The global B2B platform for the glass industry. Browse 20+ glass types,
+          get instant AI-powered recommendations, and generate accurate quotes in seconds.
         </p>
 
         <div
@@ -105,47 +149,45 @@ export default function Hero() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 16,
+            gap: 14,
             flexWrap: 'wrap',
             animationDelay: '0.3s',
           }}
         >
-          <Link href="/catalog" className="btn-primary">
-            📦 Browse Catalog →
+          <Link href="/catalog" className="btn-primary" style={{ padding: '16px 32px', fontSize: '1rem' }}>
+            Browse Catalog →
           </Link>
-          <Link href="/matcher" className="btn-secondary">
+          <Link href="/matcher" className="btn-secondary" style={{ padding: '16px 32px', fontSize: '1rem' }}>
             ✨ Try Smart Matcher
-          </Link>
-          <Link href="/quote" className="btn-secondary">
-            🧮 Get a Quote
           </Link>
         </div>
 
         <div
           className="animate-fade-in-up"
           style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: 48,
-            marginTop: 64,
-            flexWrap: 'wrap',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: 2,
+            marginTop: 72,
             animationDelay: '0.4s',
+            maxWidth: 560,
+            marginLeft: 'auto',
+            marginRight: 'auto',
           }}
         >
           {[
             { value: '20+', label: 'Glass Products' },
             { value: '6', label: 'Glass Types' },
-            { value: '3', label: 'Verified Vendors' },
-            { value: 'AI', label: 'Smart Matching' },
+            { value: '3', label: 'Vendors' },
+            { value: 'AI', label: 'Matching' },
           ].map((stat) => (
-            <div key={stat.label} style={{ textAlign: 'center' }}>
+            <div key={stat.label} className="stat-card">
               <div
-                className="gradient-text-brand"
-                style={{ fontSize: '2rem', fontWeight: 800 }}
+                className="gradient-text-brand stat-value"
               >
                 {stat.value}
               </div>
-              <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>{stat.label}</div>
+              <div className="stat-label">{stat.label}</div>
             </div>
           ))}
         </div>

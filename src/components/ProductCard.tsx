@@ -23,14 +23,26 @@ function getAvailabilityBadgeClass(availability: string): string {
 
 function getGlassGradient(type: string): string {
   const gradients: Record<string, string> = {
-    Float: 'linear-gradient(135deg, #1e3a5f, #2563eb, #93c5fd)',
-    Tempered: 'linear-gradient(135deg, #4a1a2e, #dc2626, #fca5a5)',
-    Laminated: 'linear-gradient(135deg, #3b1d6e, #7c3aed, #c4b5fd)',
-    Tinted: 'linear-gradient(135deg, #4a3000, #d97706, #fde68a)',
-    'Low-E': 'linear-gradient(135deg, #064e3b, #059669, #6ee7b7)',
-    Frosted: 'linear-gradient(135deg, #334155, #64748b, #cbd5e1)',
+    Float: 'linear-gradient(135deg, #0c2444 0%, #1e40af 50%, #3b82f6 100%)',
+    Tempered: 'linear-gradient(135deg, #3b0a2a 0%, #be123c 50%, #f43f5e 100%)',
+    Laminated: 'linear-gradient(135deg, #2e1065 0%, #7c3aed 50%, #a78bfa 100%)',
+    Tinted: 'linear-gradient(135deg, #451a03 0%, #d97706 50%, #fbbf24 100%)',
+    'Low-E': 'linear-gradient(135deg, #022c22 0%, #059669 50%, #34d399 100%)',
+    Frosted: 'linear-gradient(135deg, #1e293b 0%, #475569 50%, #94a3b8 100%)',
   };
   return gradients[type] || gradients.Float;
+}
+
+function getTypeIcon(type: string): string {
+  const icons: Record<string, string> = {
+    Float: '◇',
+    Tempered: '◈',
+    Laminated: '▣',
+    Tinted: '◉',
+    'Low-E': '⬡',
+    Frosted: '◫',
+  };
+  return icons[type] || '◇';
 }
 
 interface ProductCardProps {
@@ -46,7 +58,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
     >
       <div
         style={{
-          height: 180,
+          height: 160,
           background: getGlassGradient(product.type),
           position: 'relative',
           display: 'flex',
@@ -59,31 +71,49 @@ export default function ProductCard({ product, index }: ProductCardProps) {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.05) 100%)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 40%, rgba(255,255,255,0.03) 100%)',
             pointerEvents: 'none',
           }}
         />
-        <span style={{ fontSize: '3rem', opacity: 0.3 }}>📦</span>
 
-        <div style={{ position: 'absolute', top: 12, left: 12 }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 120,
+            height: 120,
+            borderRadius: '50%',
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(255,255,255,0.08)',
+          }}
+        />
+
+        <span style={{ fontSize: '2.5rem', opacity: 0.6, zIndex: 1, filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.3))' }}>
+          {getTypeIcon(product.type)}
+        </span>
+
+        <div style={{ position: 'absolute', top: 14, left: 14 }}>
           <span className={`badge ${getTypeBadgeClass(product.type)}`}>{product.type}</span>
         </div>
 
-        <div style={{ position: 'absolute', top: 12, right: 12 }}>
+        <div style={{ position: 'absolute', top: 14, right: 14 }}>
           <span className={`badge ${getAvailabilityBadgeClass(product.availability)}`}>
             {product.availability}
           </span>
         </div>
       </div>
 
-      <div style={{ padding: '20px' }}>
+      <div style={{ padding: '22px' }}>
         <h3
           style={{
             fontSize: '1.05rem',
             fontWeight: 700,
             color: '#f1f5f9',
-            marginBottom: 8,
+            marginBottom: 10,
             lineHeight: 1.3,
+            letterSpacing: '-0.01em',
           }}
         >
           {product.name}
@@ -91,10 +121,10 @@ export default function ProductCard({ product, index }: ProductCardProps) {
 
         <p
           style={{
-            fontSize: '0.85rem',
-            color: '#94a3b8',
+            fontSize: '0.84rem',
+            color: '#64748b',
             lineHeight: 1.6,
-            marginBottom: 16,
+            marginBottom: 18,
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',
@@ -104,30 +134,51 @@ export default function ProductCard({ product, index }: ProductCardProps) {
           {product.description}
         </p>
 
-        <div style={{ display: 'flex', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: '#64748b' }}>
-            <span style={{ color: '#38bdf8' }}>◆</span> {product.thickness}mm
-          </span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: '#64748b' }}>
-            <span style={{ color: '#38bdf8' }}>📏</span> {product.size}
-          </span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: '#64748b' }}>
-            <span style={{ color: '#38bdf8' }}>⚙</span> {product.process}
-          </span>
+        <div
+          style={{
+            display: 'flex',
+            gap: 12,
+            marginBottom: 14,
+            flexWrap: 'wrap',
+          }}
+        >
+          {[
+            { icon: '◆', label: `${product.thickness}mm` },
+            { icon: '⊞', label: product.size },
+            { icon: '⚙', label: product.process },
+          ].map((spec) => (
+            <span
+              key={spec.label}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: '0.78rem',
+                color: '#64748b',
+                padding: '4px 10px',
+                borderRadius: 8,
+                background: 'rgba(14, 165, 233, 0.04)',
+                border: '1px solid rgba(14, 165, 233, 0.06)',
+              }}
+            >
+              <span style={{ color: '#38bdf8', fontSize: '0.7rem' }}>{spec.icon}</span>
+              {spec.label}
+            </span>
+          ))}
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 18 }}>
           {product.applications.map((app) => (
             <span
               key={app}
               style={{
                 padding: '3px 10px',
                 borderRadius: 6,
-                fontSize: '0.72rem',
+                fontSize: '0.7rem',
                 fontWeight: 500,
-                background: 'rgba(148, 163, 184, 0.08)',
+                background: 'rgba(148, 163, 184, 0.04)',
                 color: '#94a3b8',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
+                border: '1px solid rgba(148, 163, 184, 0.06)',
               }}
             >
               {app}
@@ -140,16 +191,29 @@ export default function ProductCard({ product, index }: ProductCardProps) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            paddingTop: 16,
-            borderTop: '1px solid rgba(148, 163, 184, 0.08)',
+            paddingTop: 18,
+            borderTop: '1px solid rgba(148, 163, 184, 0.06)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-            <span style={{ fontSize: '1.3rem', fontWeight: 700, color: '#38bdf8' }}>
-              ₹{product.basePrice}
+            <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '-0.02em' }}>
+              ${product.basePrice.toFixed(2)}
             </span>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>/sqft</span>
+            <span style={{ fontSize: '0.78rem', color: '#475569' }}>/sqft</span>
           </div>
+          <span
+            style={{
+              padding: '6px 14px',
+              borderRadius: 8,
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              background: 'rgba(14, 165, 233, 0.08)',
+              color: '#38bdf8',
+              border: '1px solid rgba(14, 165, 233, 0.12)',
+            }}
+          >
+            View Details →
+          </span>
         </div>
       </div>
     </div>

@@ -1,58 +1,97 @@
+import Link from 'next/link';
+
 export default function Footer() {
   return (
     <footer
       style={{
-        background: 'rgba(2, 6, 23, 0.95)',
-        borderTop: '1px solid rgba(14, 165, 233, 0.1)',
-        padding: '48px 0 24px',
+        background: 'rgba(3, 7, 18, 0.95)',
+        borderTop: '1px solid rgba(14, 165, 233, 0.06)',
+        padding: '60px 0 28px',
         marginTop: 80,
+        position: 'relative',
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 200,
+          height: 1,
+          background: 'linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.3), transparent)',
+        }}
+      />
       <div className="section-container">
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: 40,
-            marginBottom: 40,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 48,
+            marginBottom: 52,
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
               <div
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 10,
-                  background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+                  width: 38,
+                  height: 38,
+                  borderRadius: 11,
+                  background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: '1rem',
+                  fontSize: '0.95rem',
+                  boxShadow: '0 0 16px rgba(14, 165, 233, 0.15)',
                 }}
               >
-                📊
+                ◆
               </div>
               <span
                 className="gradient-text-brand"
-                style={{ fontSize: '1.2rem', fontWeight: 700 }}
+                style={{ fontSize: '1.2rem', fontWeight: 800, letterSpacing: '-0.03em' }}
               >
                 Glass121
               </span>
             </div>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 280 }}>
-              India&apos;s B2B glass industry platform. Discover, compare, and source glass products with AI-powered intelligence.
+            <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.8, maxWidth: 280 }}>
+              The global B2B platform for the glass industry. Discover, compare, and source glass products with AI-powered intelligence.
             </p>
           </div>
 
           <div>
-            <h4 style={{ color: '#e2e8f0', fontWeight: 600, marginBottom: 16 }}>Quick Links</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {['Product Catalog', 'Smart Matcher', 'Quote Generator', 'Daily Rates'].map((label) => (
-                <span
-                  key={label}
-                  style={{ color: '#94a3b8', fontSize: '0.9rem', cursor: 'pointer' }}
+            <h4 style={{ color: '#e2e8f0', fontWeight: 700, marginBottom: 20, fontSize: '0.9rem', letterSpacing: '0.02em' }}>
+              Platform
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {[
+                { label: 'Product Catalog', href: '/catalog' },
+                { label: 'Smart Matcher', href: '/matcher' },
+                { label: 'Quote Generator', href: '/quote' },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  style={{
+                    color: '#64748b',
+                    fontSize: '0.88rem',
+                    transition: 'color 0.2s ease',
+                  }}
                 >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 style={{ color: '#e2e8f0', fontWeight: 700, marginBottom: 20, fontSize: '0.9rem', letterSpacing: '0.02em' }}>
+              Glass Types
+            </h4>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, rowGap: 14 }}>
+              {['Float', 'Tempered', 'Laminated', 'Low-E', 'Tinted', 'Frosted'].map((label) => (
+                <span key={label} style={{ color: '#64748b', fontSize: '0.85rem' }}>
                   {label}
                 </span>
               ))}
@@ -60,27 +99,18 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 style={{ color: '#e2e8f0', fontWeight: 600, marginBottom: 16 }}>Glass Types</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {['Float Glass', 'Tempered Glass', 'Laminated Glass', 'Low-E Glass', 'Tinted Glass', 'Frosted Glass'].map((label) => (
-                <span key={label} style={{ color: '#94a3b8', fontSize: '0.9rem' }}>
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h4 style={{ color: '#e2e8f0', fontWeight: 600, marginBottom: 16 }}>Contact</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#94a3b8', fontSize: '0.9rem' }}>
-                ✉️ info@glass121.com
+            <h4 style={{ color: '#e2e8f0', fontWeight: 700, marginBottom: 20, fontSize: '0.9rem', letterSpacing: '0.02em' }}>
+              Contact
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#64748b', fontSize: '0.88rem' }}>
+                <span style={{ opacity: 0.7 }}>✉️</span> info@glass121.com
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#94a3b8', fontSize: '0.9rem' }}>
-                📞 +91 98765 43210
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#64748b', fontSize: '0.88rem' }}>
+                <span style={{ opacity: 0.7 }}>📞</span> +1 (800) 121-4567
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#94a3b8', fontSize: '0.9rem' }}>
-                📍 Mumbai, India
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#64748b', fontSize: '0.88rem' }}>
+                <span style={{ opacity: 0.7 }}>📍</span> London, United Kingdom
               </div>
             </div>
           </div>
@@ -88,8 +118,8 @@ export default function Footer() {
 
         <div
           style={{
-            borderTop: '1px solid rgba(148, 163, 184, 0.1)',
-            paddingTop: 24,
+            borderTop: '1px solid rgba(148, 163, 184, 0.06)',
+            paddingTop: 28,
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -97,11 +127,11 @@ export default function Footer() {
             gap: 12,
           }}
         >
-          <p style={{ color: '#64748b', fontSize: '0.85rem' }}>
+          <p style={{ color: '#475569', fontSize: '0.82rem' }}>
             © 2026 Glass121. All rights reserved.
           </p>
-          <p style={{ color: '#64748b', fontSize: '0.85rem' }}>
-            Built for the Indian Glass Industry 🇮🇳
+          <p style={{ color: '#475569', fontSize: '0.82rem' }}>
+            Serving the global glass industry 🌍
           </p>
         </div>
       </div>

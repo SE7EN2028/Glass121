@@ -11,10 +11,10 @@ interface MatchResult {
 }
 
 const examplePrompts = [
-  'I need glass for a 20-story commercial building facade in Mumbai',
+  'I need glass for a 20-story commercial building facade in Dubai',
   'What glass should I use for a frameless shower enclosure?',
   'Need sound-insulating glass for my office partition near a highway',
-  'Looking for energy-efficient glass for a skylight in Rajasthan',
+  'Looking for energy-efficient glass for a skylight in Arizona',
   'What type of glass is best for balcony railings in a high-rise?',
 ];
 
@@ -255,7 +255,7 @@ export default function SmartMatcher() {
                       }}
                     >
                       <span style={{ color: '#e2e8f0', fontWeight: 500 }}>{mp.name}</span>
-                      <span style={{ color: '#38bdf8', fontWeight: 600 }}>₹{mp.price}/sqft</span>
+                      <span style={{ color: '#38bdf8', fontWeight: 600 }}>$${mp.price}/sqft</span>
                     </div>
                   ))}
                 </div>
